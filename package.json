@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "build": "node scripts/build.js",
+    "serve": "live-server public --port=8000"
+  },
+  "dependencies": {
+    "pug": "^3.0.4"
+  }
+}
