@@ -491,4 +491,124 @@ h3,
   margin-inline-start: 0.35rem;
 }
 
+/* About */
+.about-container {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
 
+.about-intro {
+  padding: 4rem 0;
+  color: var(--paper);
+  background: var(--green);
+  border-bottom: 1px solid var(--black);
+}
+
+.about-intro h1 {
+  max-width: 850px;
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.about-intro h1::after {
+  content: "";
+  display: block;
+  width: 220px;
+  max-width: 55%;
+  height: 9px;
+  margin: 1.5rem 0;
+  background: repeating-linear-gradient(
+    125deg,
+    var(--orange) 0 14px,
+    transparent 14px 22px
+  );
+}
+
+.about-intro-paragraph {
+  max-width: 620px;
+  margin: 0 0 1.75rem;
+  font-size: 1.1rem;
+}
+
+.about-section {
+  padding: 3rem 0;
+}
+
+.about-section h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.about-mission {
+  max-width: 800px;
+  margin: 0;
+}
+
+.about-section .about-process-heading {
+  margin-top: 3rem;
+}
+
+.about-process {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--green);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.about-card__number {
+  color: var(--green);
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+}
+
+.about-card h3 {
+  margin: 1rem 0 0.75rem;
+  font-size: 1.4rem;
+  line-height: 1.15;
+}
+
+.about-card p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.about-notice {
+  padding: 0 0 3rem;
+}
+
+.about-notice__panel {
+  padding: 1.5rem;
+  border: 1px solid var(--orange-dark);
+  border-left: 5px solid var(--orange-dark);
+  border-radius: 4px;
+  background: #e67e3d15;
+}
+
+.about-notice h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.about-notice p:not(.label) {
+  max-width: 900px;
+  margin: 0;
+}
+
+.about-notice p + p {
+  margin-top: 0.75rem;
+}
