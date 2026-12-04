@@ -6,4 +6,42 @@ block content
         .profile.container
             p.label Caretaker Records
             h1 Your Profile
-            p View your pervious requests and saved wishlist
+
+            .profile-layout
+                section.caretaker-card
+                p.caretaker-card_label Caretaker File
+                .caretaker-card_body
+                    h2#caretaker-name John Doe
+                    p.profile-code ID: SM-12345678
+
+                nav.profile-nav
+                    a(href="caretaker-details") Caretaker Details
+                    a(href="#transfer-history") Transfer History
+                    a(href="#watchlist") Saved Watchlist
+            .profile-content
+                .section profiles-panel#caretaker-details
+                    .profile-panel_heading
+                        h2#details-heading Caretaker details
+
+                        d1.profile-details
+                            div
+                                dt Full name
+                                dd John Doe
+                            div
+                                dt Email Address
+                                dd john@email.com
+                            div
+                                dt Caretaker since
+                                dd December 2026
+                            div
+                                dt Clearance level
+                                dd Level 1
+                .section profiles-panel#transfer-history
+                    .profile-panel_heading
+                        h2#history-heading Transfer History
+
+
+                .section profiles-panel#watchlist
+                    .profile-panel_heading
+                        h2#watchlist-heading Saved Watchlist
+                    .profile-watchlist

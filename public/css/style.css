@@ -223,3 +223,102 @@ h3,
 .site-footer small {
   color: #bac2bb;
 }
+
+/* Profile */
+.profile-page {
+  flex: 1;
+  padding: 3rem 1rem 4rem;
+}
+
+.profile-container {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+}
+
+.profile-heading {
+  margin-bottom: 1.5rem;
+}
+
+.profile-heading h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1;
+}
+
+.profile-heading h1::after {
+  content: "";
+  display: block;
+  width: 160px;
+  height: 8px;
+  margin-top: 1rem;
+  background: repeating-linear-gradient(
+    125deg,
+    var(--orange) 0 12px,
+    transparent 12px 20px
+  );
+}
+.profile-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.caretaker-card {
+  overflow: hidden;
+  border: 1px solid var(--black);
+  border-radius: 6px;
+  color: var(--paper);
+  background: var(--green);
+}
+
+.caretaker-card__label {
+  margin: 0;
+  padding: 0.85rem 1.25rem;
+  background: var(--black);
+  font: 0.75rem monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.caretaker-card__body {
+  padding: 1.5rem;
+}
+.caretaker-card h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.5rem;
+}
+
+.profile-code {
+  font-family: "Courier New", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+}
+.caretaker-card .profile-code {
+  margin: 0 0 1rem;
+}
+.profile-content {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.profile-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 1.25rem;
+}
+
+.profile-details dt {
+  margin-bottom: 0.3rem;
+  color: #47534b;
+  font: 0.75rem monospace;
+  text-transform: uppercase;
+}
+
+.profile-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-weight: bold;
+}
