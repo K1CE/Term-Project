@@ -1,0 +1,10 @@
+.product-card
+  img.specimen-image(src=specimen.image alt=specimen.name)
+
+  .product-info
+    h2= specimen.name
+    p.description= specimen.description
+    p.price $#{specimen.price}
+    p.hazard $#{specimen.hazard}
+
+    button Add to Cart
