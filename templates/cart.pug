@@ -3,6 +3,18 @@ block title
     | Cart | Containment Supply Co.
 block content
     section.cart-page
-        p.label Creature Adoption Program
-        h1 Your Cart
-        p Review your selected creature before proceeding
+        .cart-container
+            p.label Creature Adoption Program
+            h1 Your Cart
+            p Review your selected creature before proceeding.
+
+            .cart-layout
+                .cart-main
+                    section.cart-panel
+                        .cart-panel-heading
+                            h2#cart-items-heading Selected Specimen
+                        article.cart-item#cart-item
+                        .cart-empty#cart-empty
+                            h3 No specimens awaiting transfer
+                            p Your next companion is still out there
+                            a.button(href="#specimens.html") Browse specimens
