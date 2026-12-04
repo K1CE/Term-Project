@@ -140,7 +140,12 @@ h3,
   color: var(--paper);
   background:
     /*Add Image -> url("images/hero")*/
-    var(--green);
+    linear-gradient(
+      125deg,
+      #14251e 0%,
+      #2f4a3f 55%,
+      #4b6b53 100%
+    );
 }
 
 .hero__content {
@@ -500,7 +505,13 @@ h3,
 .about-intro {
   padding: 4rem 0;
   color: var(--paper);
-  background: var(--green);
+  background: linear-gradient(
+    125deg,
+    #14251e 0%,
+    #2f4a3f 55%,
+    #4b6b53 100%
+  );
+;
   border-bottom: 1px solid var(--black);
 }
 
