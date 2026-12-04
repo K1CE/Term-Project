@@ -612,3 +612,104 @@ h3,
 .about-notice p + p {
   margin-top: 0.75rem;
 }
+
+/* Cart */
+/* Cart */
+
+.cart-page {
+  flex: 1;
+  padding: 3rem 1rem 4rem;
+  background:
+    radial-gradient(ellipse at top left, #2f4a3f09, transparent 65%),
+    var(--cream);
+}
+
+.cart-container {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+}
+
+.cart-heading {
+  margin-bottom: 1.5rem;
+}
+
+.cart-heading .label {
+  color: var(--green);
+}
+
+.cart-heading h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.cart-heading h1::after {
+  content: "";
+  display: block;
+  width: 180px;
+  height: 8px;
+  margin-top: 1.25rem;
+  background: repeating-linear-gradient(
+    125deg,
+    var(--orange) 0 12px,
+    transparent 12px 20px
+  );
+}
+
+.cart-heading > p:last-child {
+  margin: 1rem 0 0;
+  color: #47534b;
+}
+.cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.cart-main {
+  display: grid;
+  min-width: 0;
+  gap: 1.25rem;
+}
+
+.cart-panel {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 3px 0 #0b0f0e06;
+}
+
+.cart-panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: #2f4a3f10;
+}
+
+.cart-panel-heading h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.cart-empty {
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.cart-empty h3 {
+  margin-top: 0;
+}
+
+.cart-empty p {
+  font-size: 0.9rem;
+}
+
+.cart-page [hidden] {
+  display: none;
+}
