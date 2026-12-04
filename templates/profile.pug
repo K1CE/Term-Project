@@ -1,34 +1,41 @@
 extends layout
+
 block title
     | Profile | Containment Supply Co.
+
 block content
     section.profile-page
-        .profile.container
-            p.label Caretaker Records
-            h1 Your Profile
+        .profile-container
+            header.profile-heading
+                p.label Caretaker Records
+                h1 Your Profile
+                p View your previous transfer requests and saved watchlist.
 
             .profile-layout
                 section.caretaker-card
-                p.caretaker-card_label Caretaker File
-                .caretaker-card_body
-                    h2#caretaker-name John Doe
-                    p.profile-code ID: SM-12345678
+                    p.caretaker-card_label Caretaker File
 
-                nav.profile-nav
-                    a(href="caretaker-details") Caretaker Details
-                    a(href="#transfer-history") Transfer History
-                    a(href="#watchlist") Saved Watchlist
-            .profile-content
-                .section profiles-panel#caretaker-details
-                    .profile-panel_heading
-                        h2#details-heading Caretaker details
+                    .caretaker-card_body
+                        h2#caretaker-name John Doe
+                        p.profile-code ID: SM-12345678
 
-                        d1.profile-details
+                        nav.profile-nav(aria-label="Profile sections")
+                            a(href="#caretaker-details") Caretaker Details
+                            a(href="#transfer-history") Transfer History
+                            a(href="#watchlist") Saved Watchlist
+
+                .profile-content
+                    section.profile-panel#caretaker-details
+                        .profile-panel_heading
+                            h2#details-heading Caretaker Details
+                            span File 01 / Identity
+
+                        dl.profile-details
                             div
                                 dt Full name
                                 dd John Doe
                             div
-                                dt Email Address
+                                dt Email address
                                 dd john@email.com
                             div
                                 dt Caretaker since
@@ -36,12 +43,19 @@ block content
                             div
                                 dt Clearance level
                                 dd Level 1
-                .section profiles-panel#transfer-history
-                    .profile-panel_heading
-                        h2#history-heading Transfer History
 
+                    section.profile-panel#transfer-history
+                        .profile-panel_heading
+                            h2#history-heading Transfer History
+                            span File 02 / Records
 
-                .section profiles-panel#watchlist
-                    .profile-panel_heading
-                        h2#watchlist-heading Saved Watchlist
-                    .profile-watchlist
+                        p.profile-empty No transfer requests yet.
+
+                    section.profile-panel#watchlist
+                        .profile-panel_heading
+                            h2#watchlist-heading Saved Watchlist
+                            span File 03 / Watchlist
+
+                        p.profile-empty
+                            | Your watchlist is empty.
+                            a.profile-link(href="specimens.html") Browse specimens
