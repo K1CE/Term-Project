@@ -80,7 +80,7 @@ button:focus-visible {
 
 .site-brand {
   display: flex;
-  align-items: center;
+  align-items: center;  
   gap: 0.8rem;
   text-decoration: none;
 }
@@ -137,8 +137,8 @@ h3,
   align-items: center;
   min-height: 480px;
   padding: 4rem max(1rem, calc((100vw - 1200px) / 2));
-  color: var(--paper);
-  background:
+  color: var(--paper);  
+  background:   
     /*Add Image -> url("images/hero")*/
     var(--green);
 }
