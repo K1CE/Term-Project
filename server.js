@@ -11,7 +11,7 @@ app.get(['/', '/index.html'], (req, res) => {
   res.render('index');
 });
 
-for (const page of ['about', 'specimens', 'profile', 'cart']) {
+for (const page of ['about', 'specimens', 'profile', 'cart', 'login', 'signup']) {
   app.get([`/${page}`, `/${page}.html`], (req, res) => {
     res.render(page);
   });

@@ -1,0 +1,13 @@
+extends layout
+
+block content
+  h2 Log in
+  form(action="/login" method="POST")
+    label(for="email") Email
+    input#email(type="email" name="email" value=values.email required)
+
+    label(for="password") Password
+    input#password(type="password" name="password" required)
+
+    button(type="submit") Log in
+  p New here? #[a(href="/signup") Create an account]
