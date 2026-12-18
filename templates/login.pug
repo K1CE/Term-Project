@@ -1,13 +1,30 @@
 extends layout
 
+block title
+  | Log in | Containment Supply Co.
+
 block content
-  h2 Log in
-  form(action="/login" method="POST")
-    label(for="email") Email
-    input#email(type="email" name="email" value=values.email required)
+  section.auth-page(aria-labelledby="auth-heading")
+    .auth-card
+      header.auth-card__header
+        p.label Caretaker access
+        h1#auth-heading Log in
+        p Sign in to view your caretaker profile.
 
-    label(for="password") Password
-    input#password(type="password" name="password" required)
+      if error
+        p.auth-error(role="alert")= error
 
-    button(type="submit") Log in
-  p New here? #[a(href="/signup") Create an account]
+      form.auth-form(action="/login" method="POST")
+        input(type="hidden" name="_csrf" value=formToken)
+
+        .auth-field
+          label(for="email") Email address
+          input#email(type="email" name="email" value=values.email autocomplete="username" required)
+
+        .auth-field
+          label(for="password") Password
+          input#password(type="password" name="password" autocomplete="current-password" required)
+
+        button.button.auth-form__submit(type="submit") Log in
+
+      p.auth-switch New here? #[a(href="/signup") Create an account]
