@@ -7,8 +7,8 @@ CREATE TABLE IF NOT EXISTS users (
   created_at    TEXT DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS cart (
-    product_id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP
-)
+CREATE TABLE IF NOT EXISTS cart_items (
+  user_id     INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+  specimen_id INTEGER NOT NULL,
+  PRIMARY KEY (user_id, specimen_id)
+);

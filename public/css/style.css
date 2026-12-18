@@ -335,6 +335,11 @@ h3,
 .profile-nav a:hover {
   color: #ffd0a9;
 }
+
+.profile-nav + form {
+  margin-top: 1rem;
+}
+
 .profile-content {
   display: grid;
   gap: 1.5rem;

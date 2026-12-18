@@ -6,7 +6,11 @@ block content
         .cart-container
             p.label Creature Adoption Program
             h1 Your Cart
-            p Review your selected creature before proceeding.
+            p Review your selected specimens before proceeding.
+            if !isLoggedIn
+                p
+                    a(href="/login") Sign in
+                    |  to save your cart across visits.
 
             .cart-layout
                 .cart-main

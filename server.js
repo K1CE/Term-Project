@@ -5,11 +5,13 @@ const path = require('node:path');
 
 const requireLogin = require('./middleware/requiredLogin');
 const { createUser, authenticate, findUserById } = require('./models/users');
+const { getCartIds, addCartItem, removeCartItem, mergeCartItems } = require('./models/cart');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const secret = process.env.SESSION_SECRET;
 const cookieName = 'containment.sid';
+const specimens = require('./data/specimens');
 
 if (!secret) {
   throw new Error('Set SESSION_SECRET before starting the server.');
@@ -67,26 +69,51 @@ function checkFormToken(req, res, next) {
 // Public default pages
 app.get(['/', '/index', '/index.html'], (req, res) => res.render('index'));
 
-for (const page of ['about', 'cart']) {
-  app.get([`/${page}`, `/${page}.html`], (req, res) => res.render(page));
-}
+app.get(['/about', '/about.html'], (req, res) => res.render('about'));
 
-const specimens = [
-  {
-    id: 1,
-    name: 'Mossback',
-    description: 'A quiet companion that prefers shaded terrariums.',
-    price: 49.99,
-    hazard: 'Low',
-  },
-  {
-    id: 2,
-    name: 'Lantern Wisp',
-    description: 'A nocturnal companion that glows when comfortable.',
-    price: 64.99,
-    hazard: 'Moderate',
-  },
-];
+app.get(['/specimens', '/specimens.html'], (req, res) => {
+  req.session.formToken ??= newFormToken();
+  res.render('specimens', { specimens, formToken: req.session.formToken });
+});
+
+app.get(['/cart', '/cart.html'], (req, res) => {
+  req.session.formToken ??= newFormToken();
+
+  const { userId, cartIds } = req.session;
+  const ids = userId ? getCartIds(userId) : (cartIds ?? []);
+  const items = specimens.filter((specimen) => ids.includes(specimen.id));
+
+  res.render('cart', { items, formToken: req.session.formToken });
+});
+
+app.post('/cart/add', checkFormToken, (req, res) => {
+  const specimen = specimens.find(({ id }) => String(id) === req.body.specimenId);
+  if (!specimen) return res.status(400).send('Unknown specimen.');
+
+  const { userId, cartIds = [] } = req.session;
+  if (userId) {
+    addCartItem(userId, specimen.id);
+  } else if (!cartIds.includes(specimen.id)) {
+    req.session.cartIds = [...cartIds, specimen.id];
+  }
+
+  return res.redirect(303, '/cart');
+});
+
+app.post('/cart/remove', checkFormToken, (req, res) => {
+  const specimen = specimens.find(({ id }) => String(id) === req.body.specimenId);
+  if (!specimen) return res.status(400).send('Unknown specimen.');
+
+  const { userId, cartIds = [] } = req.session;
+  if (userId) {
+    removeCartItem(userId, specimen.id);
+  } else {
+    req.session.cartIds = cartIds.filter((id) => id !== specimen.id);
+  }
+
+  return res.redirect(303, '/cart');
+});
+
 
 app.get(['/specimens', '/specimens.html'], (req, res) => {
   res.render('specimens', { specimens });
@@ -141,16 +168,25 @@ app.post('/login', checkFormToken, async (req, res, next) => {
       'Email or password is incorrect.');
   }
 
+  if (!req.session.userId && req.session.cartIds?.length) {
+    const guestCartIds = specimens
+      .filter(({ id }) => req.session.cartIds.includes(id))
+      .map(({ id }) => id);
+    mergeCartItems(user.userId, guestCartIds);
+  }
+
   req.session.regenerate((err) => {
     if (err) return next(err);
 
     req.session.userId = user.userId;
     req.session.formToken = newFormToken();
+
     req.session.save((err) => {
       if (err) return next(err);
       res.redirect(303, '/profile');
     });
   });
+
 });
 
 function endSession(req, res, next, destination) {
