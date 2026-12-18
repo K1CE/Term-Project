@@ -1,0 +1,41 @@
+
+extends layout
+
+block title
+  | Create an account | Containment Supply Co.
+
+block content
+  section.auth-page(aria-labelledby="auth-heading")
+    .auth-card
+      header.auth-card__header
+        p.label New caretaker
+        h1#auth-heading Create an account
+        p Set up a caretaker profile. No account is needed to browse specimens.
+
+      if error
+        p.auth-error(role="alert")= error
+
+      form.auth-form(action="/signup" method="POST")
+        input(type="hidden" name="_csrf" value=formToken)
+
+        .auth-form__names
+          .auth-field
+            label(for="firstName") First name
+            input#firstName(type="text" name="firstName" value=values.firstName autocomplete="given-name" required)
+
+          .auth-field
+            label(for="lastName") Last name
+            input#lastName(type="text" name="lastName" value=values.lastName autocomplete="family-name" required)
+
+        .auth-field
+          label(for="email") Email address
+          input#email(type="email" name="email" value=values.email autocomplete="username" required)
+
+        .auth-field
+          label(for="password") Password
+          input#password(type="password" name="password" autocomplete="new-password" minlength="8" aria-describedby="password-hint" required)
+          small#password-hint Use at least 8 characters.
+
+        button.button.auth-form__submit(type="submit") Sign up
+
+      p.auth-switch Already have an account? #[a(href="/login") Log in]

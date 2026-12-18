@@ -6,7 +6,11 @@ block content
         .cart-container
             p.label Creature Adoption Program
             h1 Your Cart
-            p Review your selected creature before proceeding.
+            p Review your selected specimens before proceeding.
+            if !isLoggedIn
+                p
+                    a(href="/login") Sign in
+                    |  to save your cart across visits.
 
             .cart-layout
                 .cart-main
@@ -14,7 +18,19 @@ block content
                         .cart-panel-heading
                             h2#cart-items-heading Selected Specimen
                         article.cart-item#cart-item
-                        .cart-empty#cart-empty
-                            h3 No specimens awaiting transfer
-                            p Your next companion is still out there
-                            a.button(href="#specimens.html") Browse specimens
+                        if items.length
+                            each specimen in items
+                                article.cart-item
+                                    h3= specimen.name
+                                    p $#{specimen.price.toFixed(2)}
+                                    form(action="/cart/remove" method="POST")
+                                        input(type="hidden" name="_csrf" value=formToken)
+                                        input(type="hidden" name="specimenId" value=specimen.id)
+                                        button.button(type="submit") Remove
+                            .cart-actions
+                                a.button(href="/checkout") Continue to checkout
+                        else
+                            .cart-empty#cart-empty
+                                h3 No specimens awaiting transfer
+                                p Your next companion is still out there
+                                a.button(href="/specimens") Browse specimens

@@ -6,7 +6,8 @@ html(lang="en")
     title
       block title
         | Containment Supply Co.
-    link(rel="stylesheet" href="css/style.css")
+    link(rel="stylesheet" href="/css/style.css")
+    script(src="/js/navigation.js" defer)
     block head
 
   body
@@ -14,15 +15,19 @@ html(lang="en")
 
     header.site-header
       .site-header__inner
-        a.site-brand(href="index.html" aria-label="Containment Supply Co. home")
-            strong [] CONTAINMENT SUPPLY CO.
+        a.site-brand(href="/" aria-label="Containment Supply Co. home")
+          strong [] CONTAINMENT SUPPLY CO.
 
-        nav.site-nav(aria-label="Main navigation")
-          a(href="index.html") Home
-          a(href="about.html") About
-          a(href="specimens.html") Specimens
-          a(href="profile.html") Profile
-          a(href="cart.html") CART
+        button.site-nav-toggle#site-nav-toggle(type="button" aria-expanded="false" aria-controls="site-nav" hidden) Menu
+        nav.site-nav#site-nav(aria-label="Main navigation")
+          a(href="/") Home
+          a(href="/about") About
+          a(href="/specimens") Specimens
+          if isLoggedIn
+            a(href="/profile") Profile
+          else
+            a(href="/login") Sign in
+          a(href="/cart") Cart
 
     main#main-content
       block content
