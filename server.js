@@ -154,6 +154,20 @@ app.post('/signup', checkFormToken, async (req, res) => {
   return res.redirect(303, '/login');
 });
 
+app.get('/checkout', requireLogin, (req, res) => {
+  const ids = getCartIds(req.session.userId);
+  const items = specimens.filter(({ id }) => ids.includes(id));
+
+  if (!items.length) return res.redirect('/cart');
+
+  const totalCents = items.reduce(
+    (sum, { price }) => sum + Math.round(price * 100),
+    0,
+  );
+
+  res.render('checkout', { items, total: (totalCents / 100).toFixed(2) });
+});
+
 app.post('/login', checkFormToken, async (req, res, next) => {
   const email = normalizeEmail(req.body.email);
   const { password } = req.body;

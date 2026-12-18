@@ -1,0 +1,25 @@
+extends layout
+
+block title
+    | Checkout | Containment Supply Co.
+
+block content
+    section.cart-page
+        .cart-container.checkout-container
+            p.label Creature Adoption Program
+            h1 Review your adoption
+            p Review your selected specimens and their prices before proceeding.
+
+            section.cart-panel.checkout-summary(aria-labelledby="checkout-summary-heading")
+                .cart-panel-heading
+                    h2#checkout-summary-heading Adoption summary
+                ul.checkout-items(role="list")
+                    each specimen in items
+                        li.checkout-item
+                            span.checkout-specimen= specimen.name
+                            span.checkout-price $#{specimen.price.toFixed(2)}
+                p.checkout-total
+                    span Total
+                    strong.checkout-price $#{total}
+
+            a.button.checkout-back(href="/cart") Back to cart

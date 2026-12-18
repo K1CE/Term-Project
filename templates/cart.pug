@@ -27,6 +27,8 @@ block content
                                         input(type="hidden" name="_csrf" value=formToken)
                                         input(type="hidden" name="specimenId" value=specimen.id)
                                         button.button(type="submit") Remove
+                            .cart-actions
+                                a.button(href="/checkout") Continue to checkout
                         else
                             .cart-empty#cart-empty
                                 h3 No specimens awaiting transfer
