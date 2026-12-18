@@ -381,6 +381,7 @@ h3,
 .caretaker-card h2 {
   margin: 0 0 0.3rem;
   font-size: 1.5rem;
+  overflow-wrap: anywhere;
 }
 
 .profile-code {
@@ -573,6 +574,78 @@ h3,
 .profile-empty .profile-link {
   display: inline-block;
   margin-inline-start: 0.35rem;
+}
+
+@media (max-width: 48rem) {
+  .profile-page {
+    padding-block: 2rem 3rem;
+  }
+
+  .profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-layout,
+  .profile-content {
+    gap: 1rem;
+  }
+
+  .caretaker-card_label,
+  .caretaker-card_body,
+  .profile-panel_heading,
+  .profile-details,
+  .profile-empty {
+    padding-inline: 1rem;
+  }
+
+  .profile-nav {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+    border-top: 0;
+  }
+
+  .profile-nav a {
+    display: grid;
+    min-height: 44px;
+    padding: 0.5rem;
+    place-items: center;
+    border: 1px solid #e6e1d650;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  .profile-nav + form .button {
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    border-color: var(--cream);
+    color: var(--paper);
+    background: transparent;
+  }
+
+  .profile-nav + form .button:hover {
+    background: var(--black);
+  }
+
+  .profile-empty .profile-link {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 32rem) {
+  .profile-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .profile-details > div + div {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
 }
 
 /* About */
