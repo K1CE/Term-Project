@@ -14,7 +14,17 @@ block content
                         .cart-panel-heading
                             h2#cart-items-heading Selected Specimen
                         article.cart-item#cart-item
-                        .cart-empty#cart-empty
-                            h3 No specimens awaiting transfer
-                            p Your next companion is still out there
-                            a.button(href="#specimens.html") Browse specimens
+                        if items.length
+                            each specimen in items
+                                article.cart-item
+                                    h3= specimen.name
+                                    p $#{specimen.price.toFixed(2)}
+                                    form(action="/cart/remove" method="POST")
+                                        input(type="hidden" name="_csrf" value=formToken)
+                                        input(type="hidden" name="specimenId" value=specimen.id)
+                                        button.button(type="submit") Remove
+                        else
+                            .cart-empty#cart-empty
+                                h3 No specimens awaiting transfer
+                                p Your next companion is still out there
+                                a.button(href="/specimens") Browse specimens

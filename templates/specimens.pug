@@ -21,5 +21,9 @@ block content
               p.description= specimen.description
               p.price $#{specimen.price.toFixed(2)}
               p.hazard Hazard level: #{specimen.hazard}
+              form(action="/cart/add" method="POST")
+                input(type="hidden" name="_csrf" value=formToken)
+                input(type="hidden" name="specimenId" value=specimen.id)
+                button.button(type="submit") Add to cart
         else
           p No specimens are available right now.
