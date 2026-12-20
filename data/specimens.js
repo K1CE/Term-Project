@@ -2,6 +2,7 @@ const specimens = [
   {
     id: 1,
     name: 'Mossback',
+    image: '/images/mossback.png',
     description: 'A quiet companion that prefers shaded terrariums.',
     price: 49.99,
     hazard: 'Low',
@@ -9,6 +10,7 @@ const specimens = [
   {
     id: 2,
     name: 'Lantern Wisp',
+    image: '/images/lantern-wisp.png',
     description: 'A nocturnal companion that glows when comfortable.',
     price: 64.99,
     hazard: 'Moderate',
@@ -16,6 +18,7 @@ const specimens = [
   {
     id: 3,
     name: 'Pocket Nimbus',
+    image: '/images/pocket-nimbus.png',
     description: 'A palm-sized cloud that drizzles when it hears a lullaby.',
     price: 39.99,
     hazard: 'Low',
@@ -23,6 +26,7 @@ const specimens = [
   {
     id: 4,
     name: 'Mirror Moth',
+    image: '/images/mirror-moth.png',
     description: 'Its silver wings reflect the room as it looked yesterday.',
     price: 54.99,
     hazard: 'Low',
@@ -30,6 +34,7 @@ const specimens = [
   {
     id: 5,
     name: 'Clockwork Kestrel',
+    image: '/images/clockwork-kestrel.png',
     description: 'A brass-feathered bird that chirps five minutes before every alarm.',
     price: 89.99,
     hazard: 'Moderate',
@@ -37,6 +42,7 @@ const specimens = [
   {
     id: 6,
     name: 'Porcelain Peeper',
+    image: '/images/porcelain-peeper.png',
     description: 'A tiny frog with a glazed back and a croak like a teacup chime.',
     price: 29.99,
     hazard: 'Low',
@@ -44,6 +50,7 @@ const specimens = [
   {
     id: 7,
     name: 'Echo Fox',
+    image: '/images/echo-fox.png',
     description: 'Learns a new sound each day and repeats its favorites in its sleep.',
     price: 94.99,
     hazard: 'Moderate',
@@ -51,6 +58,7 @@ const specimens = [
   {
     id: 8,
     name: 'Origami Heron',
+    image: '/images/origami-heron.png',
     description: 'Folds itself into a paper square when it wants to be left alone.',
     price: 44.99,
     hazard: 'Low',
@@ -58,6 +66,7 @@ const specimens = [
   {
     id: 9,
     name: 'Compass Cricket',
+    image: '/images/compass-cricket.png',
     description: 'Its antennae always point toward the nearest lost key.',
     price: 24.99,
     hazard: 'Low',
@@ -65,6 +74,7 @@ const specimens = [
   {
     id: 10,
     name: 'Velvet Voidling',
+    image: '/images/velvet-voidling.png',
     description: 'A fuzzy ball of darkness that makes nearby night-lights go dim when it naps.',
     price: 79.99,
     hazard: 'Moderate',
@@ -72,6 +82,7 @@ const specimens = [
   {
     id: 11,
     name: 'Thimble Tortoise',
+    image: '/images/thimble-tortoise.png',
     description: 'Collects stray buttons and balances them on its speckled shell.',
     price: 34.99,
     hazard: 'Low',
@@ -79,6 +90,7 @@ const specimens = [
   {
     id: 12,
     name: 'Kettle Sprite',
+    image: '/images/kettle-sprite.png',
     description: 'A shy creature that answers whistles with a puff of lavender-scented mist.',
     price: 49.99,
     hazard: 'Low',
@@ -86,6 +98,7 @@ const specimens = [
   {
     id: 13,
     name: 'Shadow Skipper',
+    image: '/images/shadow-skipper.png',
     description: 'Hops between nearby shadows and always resurfaces beside its favorite toy.',
     price: 74.99,
     hazard: 'Moderate',
@@ -93,6 +106,7 @@ const specimens = [
   {
     id: 14,
     name: 'Pebble Choir',
+    image: '/images/pebble-choir.png',
     description: 'A cluster of living stones that hums in harmony when the room is quiet.',
     price: 59.99,
     hazard: 'Low',
@@ -100,6 +114,7 @@ const specimens = [
   {
     id: 15,
     name: 'Bookmark Gecko',
+    image: '/images/bookmark-gecko.png',
     description: 'Sleeps flat between book pages and scurries out when someone reads aloud.',
     price: 39.99,
     hazard: 'Low',
@@ -107,6 +122,7 @@ const specimens = [
   {
     id: 16,
     name: 'Tideglass Snail',
+    image: '/images/tideglass-snail.png',
     description: 'Carries a tiny tide pool inside its glassy shell, complete with miniature waves.',
     price: 69.99,
     hazard: 'Low',
